@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "syncStatus": "uninitialized",
-  "generatedAt": "2026-12-05T16:32:29Z",
-  "contentHash": "3398cc649aae529e1fc9b1c95291f4408c8b333b717f254298206506ddc3e7aa",
+  "syncStatus": "synced",
+  "generatedAt": "2026-12-05T17:12:01Z",
+  "contentHash": "970896ccd862dc4e4dbabb8439ca081e8ec718e2362c5679c516fb94ecc5af66",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 0,
-    "repository": null
+    "totalFetchedModels": 67,
+    "repository": "GITEVONE/AI_model_list"
   },
   "category": {
     "id": "video",
@@ -15,13 +15,103 @@
     "description": "텍스트 및 이미지 기반 동영상 생성·편집 용도 모델 (Veo, Gemini Omni 등)",
     "recommendation": {
       "mode": "auto",
-      "activeModel": null,
-      "autoRecommendedModel": null,
+      "activeModel": "genie-4",
+      "autoRecommendedModel": "genie-4",
       "manualConfiguredModel": null,
       "newerAutoModelAvailable": false,
       "note": "",
       "warning": null
     },
-    "models": []
+    "models": [
+      {
+        "id": "genie-4",
+        "name": "models/genie-4",
+        "baseModelId": null,
+        "displayName": "Genie 4",
+        "description": "Real-time audio-video generation model",
+        "version": "001",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [],
+        "temperature": null,
+        "topP": null,
+        "topK": null,
+        "thinking": null,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 1,
+        "isRecommended": true,
+        "recommendationSource": "auto"
+      },
+      {
+        "id": "gemini-omni-1.2-flash",
+        "name": "models/gemini-omni-1.2-flash",
+        "baseModelId": null,
+        "displayName": "Gemini Omni 1.2 Flash",
+        "description": "Gemini Omni 1.2 Flash",
+        "version": "001",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 2,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-omni-1.1-flash",
+        "name": "models/gemini-omni-1.1-flash",
+        "baseModelId": null,
+        "displayName": "Gemini Omni 1.1 Flash",
+        "description": "Gemini Omni 1.1 Flash",
+        "version": "001",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 3,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-omni-flash-preview",
+        "name": "models/gemini-omni-flash-preview",
+        "baseModelId": null,
+        "displayName": "Gemini Omni Flash Preview",
+        "description": "Gemini Omni Flash Preview",
+        "version": "001",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 4,
+        "isRecommended": false,
+        "recommendationSource": null
+      }
+    ]
   }
 }

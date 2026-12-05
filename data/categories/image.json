@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "syncStatus": "uninitialized",
-  "generatedAt": "2026-12-05T16:32:29Z",
-  "contentHash": "3398cc649aae529e1fc9b1c95291f4408c8b333b717f254298206506ddc3e7aa",
+  "syncStatus": "synced",
+  "generatedAt": "2026-12-05T17:12:01Z",
+  "contentHash": "970896ccd862dc4e4dbabb8439ca081e8ec718e2362c5679c516fb94ecc5af66",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 0,
-    "repository": null
+    "totalFetchedModels": 67,
+    "repository": "GITEVONE/AI_model_list"
   },
   "category": {
     "id": "image",
@@ -15,13 +15,206 @@
     "description": "텍스트 기반 이미지 생성, 편집, 시각 디자인 용도 모델 (Gemini Image, Imagen 등)",
     "recommendation": {
       "mode": "auto",
-      "activeModel": null,
-      "autoRecommendedModel": null,
+      "activeModel": "gemini-3.1-flash-lite-image",
+      "autoRecommendedModel": "gemini-3.1-flash-lite-image",
       "manualConfiguredModel": null,
       "newerAutoModelAvailable": false,
       "note": "",
       "warning": null
     },
-    "models": []
+    "models": [
+      {
+        "id": "gemini-3.1-flash-lite-image",
+        "name": "models/gemini-3.1-flash-lite-image",
+        "baseModelId": null,
+        "displayName": "Nano Banana 2 Lite",
+        "description": "Gemini 3.1 Flash Lite Image.",
+        "version": "3.0",
+        "inputTokenLimit": 65536,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 1,
+        "isRecommended": true,
+        "recommendationSource": "auto"
+      },
+      {
+        "id": "gemini-3.1-flash-image",
+        "name": "models/gemini-3.1-flash-image",
+        "baseModelId": null,
+        "displayName": "Nano Banana 2",
+        "description": "Gemini 3.1 Flash Image.",
+        "version": "3.0",
+        "inputTokenLimit": 65536,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 2,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-3.1-flash-image-preview",
+        "name": "models/gemini-3.1-flash-image-preview",
+        "baseModelId": null,
+        "displayName": "Nano Banana 2",
+        "description": "Gemini 3.1 Flash Image Preview.",
+        "version": "3.0",
+        "inputTokenLimit": 65536,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 3,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-3-pro-image",
+        "name": "models/gemini-3-pro-image",
+        "baseModelId": null,
+        "displayName": "Nano Banana Pro",
+        "description": "Gemini 3 Pro Image",
+        "version": "3.0",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 32768,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 4,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "nano-banana-pro-preview",
+        "name": "models/nano-banana-pro-preview",
+        "baseModelId": null,
+        "displayName": "Nano Banana Pro",
+        "description": "Gemini 3 Pro Image Preview",
+        "version": "3.0",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 32768,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 5,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-3-pro-image-preview",
+        "name": "models/gemini-3-pro-image-preview",
+        "baseModelId": null,
+        "displayName": "Nano Banana Pro",
+        "description": "Gemini 3 Pro Image Preview",
+        "version": "3.0",
+        "inputTokenLimit": 131072,
+        "outputTokenLimit": 32768,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 6,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-2.5-flash-image",
+        "name": "models/gemini-2.5-flash-image",
+        "baseModelId": null,
+        "displayName": "Nano Banana",
+        "description": "Gemini 2.5 Flash Preview Image",
+        "version": "2.0",
+        "inputTokenLimit": 32768,
+        "outputTokenLimit": 32768,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": null,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 7,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "gemini-nano-banana-2.1",
+        "name": "models/gemini-nano-banana-2.1",
+        "baseModelId": null,
+        "displayName": "Nano Banana 2.1",
+        "description": "Gemini Nano Banana 2.1.",
+        "version": "3.0",
+        "inputTokenLimit": 65536,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens",
+          "batchGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": true,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 8,
+        "isRecommended": false,
+        "recommendationSource": null
+      }
+    ]
   }
 }

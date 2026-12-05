@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "syncStatus": "uninitialized",
-  "generatedAt": "2026-12-05T16:32:29Z",
-  "contentHash": "3398cc649aae529e1fc9b1c95291f4408c8b333b717f254298206506ddc3e7aa",
+  "syncStatus": "synced",
+  "generatedAt": "2026-12-05T17:12:01Z",
+  "contentHash": "970896ccd862dc4e4dbabb8439ca081e8ec718e2362c5679c516fb94ecc5af66",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 0,
-    "repository": null
+    "totalFetchedModels": 67,
+    "repository": "GITEVONE/AI_model_list"
   },
   "category": {
     "id": "music",
@@ -15,13 +15,105 @@
     "description": "악기 연주, 보컬, 배경음 등 음악 생성 용도 모델 (Lyria 등)",
     "recommendation": {
       "mode": "auto",
-      "activeModel": null,
-      "autoRecommendedModel": null,
+      "activeModel": "lyria-3.5",
+      "autoRecommendedModel": "lyria-3.5",
       "manualConfiguredModel": null,
       "newerAutoModelAvailable": false,
       "note": "",
       "warning": null
     },
-    "models": []
+    "models": [
+      {
+        "id": "lyria-3.5",
+        "name": "models/lyria-3.5",
+        "baseModelId": null,
+        "displayName": "Lyria 3.5",
+        "description": "Music Generation model",
+        "version": "3.5",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": null,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 1,
+        "isRecommended": true,
+        "recommendationSource": "auto"
+      },
+      {
+        "id": "lyria-3-pro-preview",
+        "name": "models/lyria-3-pro-preview",
+        "baseModelId": null,
+        "displayName": "Lyria 3 Pro Preview",
+        "description": "Lyria 3 Pro Preview",
+        "version": "lyria-3-pro-preview",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": null,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 2,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "lyria-3-clip-preview",
+        "name": "models/lyria-3-clip-preview",
+        "baseModelId": null,
+        "displayName": "Lyria 3 Clip Preview",
+        "description": "Lyria 3 30s model Preview",
+        "version": "lyria-3-clip-preview",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "generateContent",
+          "countTokens"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": null,
+        "stability": "preview",
+        "origin": "api",
+        "autoRank": 3,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
+        "id": "lyria-realtime-exp",
+        "name": "models/lyria-realtime-exp",
+        "baseModelId": null,
+        "displayName": "Lyria Realtime Experimental",
+        "description": "Lyria Realtime Experimental",
+        "version": "lyria-realtime-exp",
+        "inputTokenLimit": 1048576,
+        "outputTokenLimit": 65536,
+        "supportedGenerationMethods": [
+          "bidiGenerateMusic"
+        ],
+        "temperature": null,
+        "topP": null,
+        "topK": null,
+        "thinking": null,
+        "stability": "experimental",
+        "origin": "api",
+        "autoRank": 4,
+        "isRecommended": false,
+        "recommendationSource": null
+      }
+    ]
   }
 }
