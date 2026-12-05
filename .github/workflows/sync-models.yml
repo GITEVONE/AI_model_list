@@ -1,0 +1,103 @@
+name: Sync Gemini Models
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force_update:
+        description: "변경 사항이 없어도 JSON 및 GitHub Pages를 강제로 다시 생성"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**"
+      - "src/**"
+      - "site/**"
+      - "schema/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-models-and-pages
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages_ready: ${{ steps.sync.outputs.pages_ready }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Check GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is not configured. Add it under Settings -> Secrets and variables -> Actions -> New repository secret."
+            echo "저장소의 Settings -> Secrets and variables -> Actions에 GEMINI_API_KEY 시크릿을 등록한 뒤 다시 실행하세요."
+            exit 1
+          fi
+
+      - name: Sync live Gemini models and build Pages bundle
+        id: sync
+        env:
+          PYTHONPATH: src
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_UPDATE: ${{ inputs.force_update || 'false' }}
+        run: |
+          ARGS="--output-dir data --pages-dir _site --skip-if-unchanged"
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python -m gemini_models sync $ARGS
+          python -m gemini_models validate
+          echo "pages_ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push updated JSON data
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore(data): sync Gemini API models catalog [skip ci]"
+            git push
+          else
+            echo "No changes in data/ to commit."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: sync-and-build
+    if: needs.sync-and-build.outputs.pages_ready == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

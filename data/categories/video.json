@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "syncStatus": "uninitialized",
+  "generatedAt": "2026-12-05T16:32:29Z",
+  "contentHash": "3398cc649aae529e1fc9b1c95291f4408c8b333b717f254298206506ddc3e7aa",
+  "source": {
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
+    "totalFetchedModels": 0,
+    "repository": null
+  },
+  "category": {
+    "id": "video",
+    "label": "동영상 제작",
+    "labelEn": "Video Generation",
+    "description": "텍스트 및 이미지 기반 동영상 생성·편집 용도 모델 (Veo, Gemini Omni 등)",
+    "recommendation": {
+      "mode": "auto",
+      "activeModel": null,
+      "autoRecommendedModel": null,
+      "manualConfiguredModel": null,
+      "newerAutoModelAvailable": false,
+      "note": "",
+      "warning": null
+    },
+    "models": []
+  }
+}

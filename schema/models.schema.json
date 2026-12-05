@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OWNER/REPO/main/schema/models.schema.json",
+  "title": "Gemini API Purpose-Categorized Models Catalog",
+  "description": "Schema for models.json generated from the live Gemini API models endpoint.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "syncStatus",
+    "generatedAt",
+    "contentHash",
+    "source",
+    "summary",
+    "categories"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "syncStatus": {
+      "type": "string",
+      "enum": ["synced", "uninitialized"]
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "contentHash": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": ["endpoint", "totalFetchedModels", "repository"],
+      "properties": {
+        "endpoint": { "type": "string" },
+        "totalFetchedModels": { "type": "integer", "minimum": 0 },
+        "repository": { "type": ["string", "null"] }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["primaryCategories", "recommendedModels", "countsByCategory"],
+      "properties": {
+        "primaryCategories": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "recommendedModels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "null"]
+          }
+        },
+        "countsByCategory": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/categoryEntry"
+      }
+    }
+  },
+  "$defs": {
+    "categoryEntry": {
+      "type": "object",
+      "required": ["id", "label", "labelEn", "description", "recommendation", "models"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "labelEn": { "type": "string" },
+        "description": { "type": "string" },
+        "recommendation": {
+          "type": "object",
+          "required": [
+            "mode",
+            "activeModel",
+            "autoRecommendedModel",
+            "manualConfiguredModel",
+            "newerAutoModelAvailable",
+            "note",
+            "warning"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["auto", "manual", "auto_fallback"]
+            },
+            "activeModel": { "type": ["string", "null"] },
+            "autoRecommendedModel": { "type": ["string", "null"] },
+            "manualConfiguredModel": { "type": ["string", "null"] },
+            "newerAutoModelAvailable": { "type": "boolean" },
+            "note": { "type": "string" },
+            "warning": { "type": ["string", "null"] }
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modelEntry"
+          }
+        }
+      }
+    },
+    "modelEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "displayName",
+        "description",
+        "stability",
+        "origin",
+        "supportedGenerationMethods",
+        "isRecommended",
+        "recommendationSource",
+        "autoRank"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "baseModelId": { "type": ["string", "null"] },
+        "displayName": { "type": "string" },
+        "description": { "type": "string" },
+        "version": { "type": ["string", "null"] },
+        "inputTokenLimit": { "type": ["integer", "null"] },
+        "outputTokenLimit": { "type": ["integer", "null"] },
+        "supportedGenerationMethods": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "temperature": { "type": ["number", "null"] },
+        "topP": { "type": ["number", "null"] },
+        "topK": { "type": ["integer", "null"] },
+        "thinking": { "type": ["boolean", "null"] },
+        "stability": {
+          "type": "string",
+          "enum": ["stable", "preview", "experimental"]
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["api", "manual"]
+        },
+        "isRecommended": { "type": "boolean" },
+        "recommendationSource": {
+          "type": ["string", "null"],
+          "enum": ["auto", "manual", null]
+        },
+        "autoRank": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        }
+      }
+    }
+  }
+}
+

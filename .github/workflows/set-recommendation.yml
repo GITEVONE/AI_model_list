@@ -1,0 +1,123 @@
+name: Set Recommended Model
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "추천 모델을 변경할 용도 카테고리"
+        required: true
+        type: choice
+        options:
+          - document
+          - image
+          - music
+          - tts
+          - video
+      mode:
+        description: "추천 모드 (manual: 직접 지정 / auto: 최신 모델 자동 추천)"
+        required: true
+        type: choice
+        options:
+          - manual
+          - auto
+      model_id:
+        description: "직접 지정할 모델 ID (mode=manual일 때 필수, 예: gemini-2.5-pro)"
+        required: false
+        type: string
+        default: ""
+      note:
+        description: "추천 사유 또는 메모 (선택 사항)"
+        required: false
+        type: string
+        default: ""
+      sync_and_deploy:
+        description: "변경 후 즉시 Gemini API 동기화 및 GitHub Pages 재배포 실행"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-models-and-pages
+  cancel-in-progress: false
+
+jobs:
+  update-recommendation:
+    runs-on: ubuntu-latest
+    outputs:
+      pages_ready: ${{ steps.sync.outputs.pages_ready }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update config/recommendations.json
+        env:
+          PYTHONPATH: src
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_MODEL_ID: ${{ inputs.model_id }}
+          INPUT_NOTE: ${{ inputs.note }}
+        run: |
+          python -m gemini_models recommend \
+            --category "$INPUT_CATEGORY" \
+            --mode "$INPUT_MODE" \
+            --model-id "$INPUT_MODEL_ID" \
+            --note "$INPUT_NOTE" \
+            --verify-against data/models.json
+
+      - name: Sync models and build GitHub Pages bundle
+        id: sync
+        env:
+          PYTHONPATH: src
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SYNC_AND_DEPLOY: ${{ inputs.sync_and_deploy }}
+        run: |
+          if [ "$SYNC_AND_DEPLOY" = "true" ] && [ -n "$GEMINI_API_KEY" ]; then
+            python -m gemini_models sync --force --output-dir data --pages-dir _site
+            python -m gemini_models validate
+            echo "pages_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped live sync/Pages deploy because sync_and_deploy is false or GEMINI_API_KEY secret is not set."
+            python -m gemini_models validate
+            echo "pages_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push updated recommendation and data
+        run: |
+          if [ -n "$(git status --porcelain config/recommendations.json data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add config/recommendations.json data/
+            git commit -m "chore(recommend): update recommendation config [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: steps.sync.outputs.pages_ready == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update-recommendation
+    if: needs.update-recommendation.outputs.pages_ready == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

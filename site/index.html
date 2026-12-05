@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini API 용도별 모델 카탈로그</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">GitHub Actions + Gemini API Live Sync</span>
+        <h1>Gemini API 용도별 모델 카탈로그</h1>
+        <p class="subtitle">
+          실시간 Gemini API 모델 목록을 용도별로 분류하고, 최신 모델 자동 추천과 GitHub 기반 수동 추천 모델 지정을 제공합니다.
+        </p>
+      </div>
+      <div class="status-box" id="syncMeta">
+        <div class="status-row"><span>동기화 상태</span><strong id="syncStatusBadge">로딩 중...</strong></div>
+        <div class="status-row"><span>마지막 갱신</span><strong id="generatedAt">-</strong></div>
+        <div class="status-row"><span>수집 모델 수</span><strong id="totalModels">-</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="uninitializedBanner" class="banner hidden">
+      <h2>아직 실시간 Gemini API 동기화가 실행되지 않았습니다</h2>
+      <p>
+        GitHub 저장소의 <strong>Settings &rarr; Secrets and variables &rarr; Actions</strong>에
+        <code>GEMINI_API_KEY</code>를 등록한 뒤, <strong>Actions &rarr; Sync Gemini Models</strong> 워크플로우를 실행해 주세요.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>추천 모델 관리 (GitHub)</h2>
+          <p class="muted">추천 모델 변경은 GitHub Actions 또는 설정 파일 편집으로 즉시 반영됩니다.</p>
+        </div>
+        <div class="action-links" id="githubActionLinks"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>용도별 현재 추천 모델</h2>
+          <p class="muted">최신 모델은 자동 추천되며, 수동 지정 시 해당 모델이 우선 노출됩니다.</p>
+        </div>
+      </div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>공개 JSON 엔드포인트</h2>
+          <p class="muted">서비스나 앱에서 아래 URL을 직접 fetch하여 용도별 모델 목록과 추천 모델을 사용할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="endpoints-grid" id="endpointsGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header controls-header">
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="용도별 카테고리"></div>
+        <div class="filters">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="모델 ID 또는 이름 검색..."
+            aria-label="모델 검색"
+          />
+          <select id="stabilityFilter" aria-label="안정성 필터">
+            <option value="all">안정성: 전체</option>
+            <option value="stable">Stable</option>
+            <option value="preview">Preview</option>
+            <option value="experimental">Experimental</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="categoryInfoBar" class="category-info"></div>
+      <div id="modelsContainer" class="models-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Powered by GitHub Actions &amp; GitHub Pages &middot; Gemini API <code>v1beta/models</code></p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+

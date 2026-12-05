@@ -1,0 +1,255 @@
+{
+  "models": [
+    {
+      "name": "models/gemini-4-carbon",
+      "baseModelId": "gemini-4-carbon",
+      "version": "4.0",
+      "displayName": "Gemini 4 Carbon",
+      "description": "Flagship reasoning model for complex software engineering, documents, and science.",
+      "inputTokenLimit": 2097152,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens", "createCachedContent"]
+    },
+    {
+      "name": "models/gemini-4-neon",
+      "baseModelId": "gemini-4-neon",
+      "version": "4.0",
+      "displayName": "Gemini 4 Neon",
+      "description": "Frontier intelligence optimized for fast end-to-end document and code tasks.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-4-hydrogen",
+      "baseModelId": "gemini-4-hydrogen",
+      "version": "4.0",
+      "displayName": "Gemini 4 Hydrogen",
+      "description": "Balanced high-efficiency model for everyday writing and agentic tasks.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 32768,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.5-pro",
+      "baseModelId": "gemini-2.5-pro",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Pro",
+      "description": "Stable Gemini 2.5 Pro reasoning and document synthesis model.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.5-flash",
+      "baseModelId": "gemini-2.5-flash",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Flash",
+      "description": "Fast multimodal text and document generation model.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.5-flash-lite",
+      "baseModelId": "gemini-2.5-flash-lite",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Flash-Lite",
+      "description": "Cost-efficient lightweight model for high-volume text tasks.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.5-pro-preview-05-06",
+      "baseModelId": "gemini-2.5-pro",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Pro Preview 05-06",
+      "description": "Dated preview snapshot of Gemini 2.5 Pro.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.0-flash-exp",
+      "baseModelId": "gemini-2.0-flash-exp",
+      "version": "2.0",
+      "displayName": "Gemini 2.0 Flash Experimental",
+      "description": "Experimental Gemini 2.0 Flash model.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-flash-latest",
+      "baseModelId": "gemini-flash-latest",
+      "version": "2.5",
+      "displayName": "Gemini Flash Latest",
+      "description": "Rolling alias pointing to latest Flash release.",
+      "inputTokenLimit": 1048576,
+      "outputTokenLimit": 65536,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-3-pro-image-preview",
+      "baseModelId": "gemini-3-pro-image-preview",
+      "version": "3.0",
+      "displayName": "Gemini 3 Pro Image Preview",
+      "description": "High-fidelity native image generation and multi-turn editing model.",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 32768,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/gemini-2.5-flash-image",
+      "baseModelId": "gemini-2.5-flash-image",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Flash Image",
+      "description": "Fast native image generation and conversational editing.",
+      "inputTokenLimit": 32768,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent", "countTokens"]
+    },
+    {
+      "name": "models/imagen-3.0-generate-002",
+      "baseModelId": "imagen-3.0-generate-002",
+      "version": "3.0",
+      "displayName": "Imagen 3.0",
+      "description": "Dedicated text-to-image generation model.",
+      "inputTokenLimit": 4096,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": ["predict"]
+    },
+    {
+      "name": "models/lyria-3.5",
+      "baseModelId": "lyria-3.5",
+      "version": "3.5",
+      "displayName": "Lyria 3.5",
+      "description": "Studio-grade music generation model supporting instrumental and vocal tracks.",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent", "predict"]
+    },
+    {
+      "name": "models/lyria-realtime-exp",
+      "baseModelId": "lyria-realtime-exp",
+      "version": "1.0",
+      "displayName": "Lyria Realtime Experimental",
+      "description": "Experimental real-time interactive music generation model.",
+      "inputTokenLimit": 4096,
+      "outputTokenLimit": 4096,
+      "supportedGenerationMethods": ["bidiGenerateContent"]
+    },
+    {
+      "name": "models/gemini-3.8-flash-tts",
+      "baseModelId": "gemini-3.8-flash-tts",
+      "version": "3.8",
+      "displayName": "Gemini 3.8 Flash TTS",
+      "description": "Expressive high-quality text-to-speech synthesis model.",
+      "inputTokenLimit": 32768,
+      "outputTokenLimit": 16384,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/gemini-3.1-flash-tts-preview",
+      "baseModelId": "gemini-3.1-flash-tts-preview",
+      "version": "3.1",
+      "displayName": "Gemini 3.1 Flash TTS Preview",
+      "description": "Preview text-to-speech model with expressive prosody control.",
+      "inputTokenLimit": 16384,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/gemini-2.5-pro-preview-tts",
+      "baseModelId": "gemini-2.5-pro-preview-tts",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Pro Preview TTS",
+      "description": "Multi-speaker high-fidelity text-to-speech preview model.",
+      "inputTokenLimit": 16384,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/gemini-2.5-flash-preview-tts",
+      "baseModelId": "gemini-2.5-flash-preview-tts",
+      "version": "2.5",
+      "displayName": "Gemini 2.5 Flash Preview TTS",
+      "description": "Fast preview text-to-speech model.",
+      "inputTokenLimit": 16384,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/gemini-omni-1.2-flash",
+      "baseModelId": "gemini-omni-1.2-flash",
+      "version": "1.2",
+      "displayName": "Gemini Omni 1.2 Flash",
+      "description": "Native multimodal video generation and editing model.",
+      "inputTokenLimit": 65536,
+      "outputTokenLimit": 32768,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/veo-3.1-generate-preview",
+      "baseModelId": "veo-3.1-generate-preview",
+      "version": "3.1",
+      "displayName": "Veo 3.1 Preview",
+      "description": "Cinematic text-to-video and image-to-video generation model.",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": ["predict"]
+    },
+    {
+      "name": "models/veo-2.0-generate-001",
+      "baseModelId": "veo-2.0-generate-001",
+      "version": "2.0",
+      "displayName": "Veo 2.0",
+      "description": "Stable video generation model.",
+      "inputTokenLimit": 4096,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": ["predict"]
+    },
+    {
+      "name": "models/gemini-embedding-2",
+      "baseModelId": "gemini-embedding-2",
+      "version": "2.0",
+      "displayName": "Gemini Embedding 2",
+      "description": "Multimodal embedding model for RAG and semantic retrieval.",
+      "inputTokenLimit": 8192,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": ["embedContent"]
+    },
+    {
+      "name": "models/gemini-4-live",
+      "baseModelId": "gemini-4-live",
+      "version": "4.0",
+      "displayName": "Gemini 4 Live",
+      "description": "Real-time bidirectional audio and video conversational model.",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 16384,
+      "supportedGenerationMethods": ["bidiGenerateContent"]
+    },
+    {
+      "name": "models/gemini-decision-1",
+      "baseModelId": "gemini-decision-1",
+      "version": "1.0",
+      "displayName": "Gemini Decision 1",
+      "description": "Fast calibrated multimodal decision and rubric scoring model.",
+      "inputTokenLimit": 32768,
+      "outputTokenLimit": 1024,
+      "supportedGenerationMethods": ["generateContent"]
+    },
+    {
+      "name": "models/gemma-3-27b-it",
+      "baseModelId": "gemma-3-27b-it",
+      "version": "3.0",
+      "displayName": "Gemma 3 27B IT",
+      "description": "Open-weights instruction-tuned text model.",
+      "inputTokenLimit": 131072,
+      "outputTokenLimit": 8192,
+      "supportedGenerationMethods": ["generateContent"]
+    }
+  ]
+}
+

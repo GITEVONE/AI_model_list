@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "syncStatus": "uninitialized",
+  "generatedAt": "2026-12-05T16:32:29Z",
+  "contentHash": "3398cc649aae529e1fc9b1c95291f4408c8b333b717f254298206506ddc3e7aa",
+  "source": {
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
+    "totalFetchedModels": 0,
+    "repository": null
+  },
+  "recommendedModels": {
+    "document": null,
+    "image": null,
+    "music": null,
+    "tts": null,
+    "video": null
+  },
+  "categories": {
+    "document": {
+      "id": "document",
+      "label": "문서 작성",
+      "labelEn": "Document & Text Generation",
+      "description": "보고서, 코드, 요약, 기획서 등 텍스트 및 멀티모달 이해·생성 용도 모델",
+      "recommendation": {
+        "mode": "auto",
+        "activeModel": null,
+        "autoRecommendedModel": null,
+        "manualConfiguredModel": null,
+        "newerAutoModelAvailable": false,
+        "note": "",
+        "warning": null
+      },
+      "activeModelDetails": null,
+      "modelCount": 0
+    },
+    "image": {
+      "id": "image",
+      "label": "이미지 제작",
+      "labelEn": "Image Generation & Editing",
+      "description": "텍스트 기반 이미지 생성, 편집, 시각 디자인 용도 모델 (Gemini Image, Imagen 등)",
+      "recommendation": {
+        "mode": "auto",
+        "activeModel": null,
+        "autoRecommendedModel": null,
+        "manualConfiguredModel": null,
+        "newerAutoModelAvailable": false,
+        "note": "",
+        "warning": null
+      },
+      "activeModelDetails": null,
+      "modelCount": 0
+    },
+    "music": {
+      "id": "music",
+      "label": "음악 제작",
+      "labelEn": "Music & Audio Generation",
+      "description": "악기 연주, 보컬, 배경음 등 음악 생성 용도 모델 (Lyria 등)",
+      "recommendation": {
+        "mode": "auto",
+        "activeModel": null,
+        "autoRecommendedModel": null,
+        "manualConfiguredModel": null,
+        "newerAutoModelAvailable": false,
+        "note": "",
+        "warning": null
+      },
+      "activeModelDetails": null,
+      "modelCount": 0
+    },
+    "tts": {
+      "id": "tts",
+      "label": "음성(TTS) 제작",
+      "labelEn": "Text-to-Speech (TTS)",
+      "description": "텍스트를 자연스러운 음성으로 변환하는 TTS 전용 모델",
+      "recommendation": {
+        "mode": "auto",
+        "activeModel": null,
+        "autoRecommendedModel": null,
+        "manualConfiguredModel": null,
+        "newerAutoModelAvailable": false,
+        "note": "",
+        "warning": null
+      },
+      "activeModelDetails": null,
+      "modelCount": 0
+    },
+    "video": {
+      "id": "video",
+      "label": "동영상 제작",
+      "labelEn": "Video Generation",
+      "description": "텍스트 및 이미지 기반 동영상 생성·편집 용도 모델 (Veo, Gemini Omni 등)",
+      "recommendation": {
+        "mode": "auto",
+        "activeModel": null,
+        "autoRecommendedModel": null,
+        "manualConfiguredModel": null,
+        "newerAutoModelAvailable": false,
+        "note": "",
+        "warning": null
+      },
+      "activeModelDetails": null,
+      "modelCount": 0
+    }
+  }
+}
