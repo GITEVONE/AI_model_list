@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "syncStatus": "synced",
-  "generatedAt": "2026-12-05T17:12:01Z",
-  "contentHash": "970896ccd862dc4e4dbabb8439ca081e8ec718e2362c5679c516fb94ecc5af66",
+  "generatedAt": "2026-12-08T17:17:42Z",
+  "contentHash": "7b3dedc09f399253442a23d4259a2e01ee8003171a4068f205f5034aa40a3138",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 67,
+    "totalFetchedModels": 68,
     "repository": "GITEVONE/AI_model_list"
   },
   "recommendedModels": {
@@ -94,7 +94,7 @@
         "isRecommended": true,
         "recommendationSource": "auto"
       },
-      "modelCount": 8
+      "modelCount": 9
     },
     "music": {
       "id": "music",
