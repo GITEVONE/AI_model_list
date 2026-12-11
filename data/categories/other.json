@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "syncStatus": "synced",
-  "generatedAt": "2026-12-08T17:17:42Z",
-  "contentHash": "7b3dedc09f399253442a23d4259a2e01ee8003171a4068f205f5034aa40a3138",
+  "generatedAt": "2026-12-11T04:52:30Z",
+  "contentHash": "52ab595e4da6c234414dbd9531f3ac05acd052c80662c096f2723e587a323cac",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 68,
+    "totalFetchedModels": 70,
     "repository": "GITEVONE/AI_model_list"
   },
   "category": {
@@ -390,6 +390,28 @@
         "recommendationSource": null
       },
       {
+        "id": "gemini-transcribe-live-1",
+        "name": "models/gemini-transcribe-live-1",
+        "baseModelId": null,
+        "displayName": "Gemini Transcribe Live 1",
+        "description": "Gemini Transcribe Live 1",
+        "version": "gemini-transcribe-live-1",
+        "inputTokenLimit": 32768,
+        "outputTokenLimit": 8192,
+        "supportedGenerationMethods": [
+          "bidiGenerateContent"
+        ],
+        "temperature": 1.0,
+        "topP": 0.95,
+        "topK": 64,
+        "thinking": null,
+        "stability": "stable",
+        "origin": "api",
+        "autoRank": 17,
+        "isRecommended": false,
+        "recommendationSource": null
+      },
+      {
         "id": "gemini-decision-1",
         "name": "models/gemini-decision-1",
         "baseModelId": null,
@@ -407,7 +429,7 @@
         "thinking": null,
         "stability": "stable",
         "origin": "api",
-        "autoRank": 17,
+        "autoRank": 18,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -430,7 +452,7 @@
         "thinking": null,
         "stability": "preview",
         "origin": "api",
-        "autoRank": 18,
+        "autoRank": 19,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -453,7 +475,7 @@
         "thinking": null,
         "stability": "preview",
         "origin": "api",
-        "autoRank": 19,
+        "autoRank": 20,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -476,7 +498,7 @@
         "thinking": true,
         "stability": "stable",
         "origin": "api",
-        "autoRank": 20,
+        "autoRank": 21,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -498,7 +520,7 @@
         "thinking": null,
         "stability": "stable",
         "origin": "api",
-        "autoRank": 21,
+        "autoRank": 22,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -523,7 +545,7 @@
         "thinking": null,
         "stability": "stable",
         "origin": "api",
-        "autoRank": 22,
+        "autoRank": 23,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -546,7 +568,7 @@
         "thinking": true,
         "stability": "preview",
         "origin": "api",
-        "autoRank": 23,
+        "autoRank": 24,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -569,7 +591,7 @@
         "thinking": true,
         "stability": "preview",
         "origin": "api",
-        "autoRank": 24,
+        "autoRank": 25,
         "isRecommended": false,
         "recommendationSource": null
       },
@@ -592,7 +614,7 @@
         "thinking": null,
         "stability": "preview",
         "origin": "api",
-        "autoRank": 25,
+        "autoRank": 26,
         "isRecommended": false,
         "recommendationSource": null
       }

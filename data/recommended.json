@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "syncStatus": "synced",
-  "generatedAt": "2026-12-08T17:17:42Z",
-  "contentHash": "7b3dedc09f399253442a23d4259a2e01ee8003171a4068f205f5034aa40a3138",
+  "generatedAt": "2026-12-11T04:52:30Z",
+  "contentHash": "52ab595e4da6c234414dbd9531f3ac05acd052c80662c096f2723e587a323cac",
   "source": {
     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models",
-    "totalFetchedModels": 68,
+    "totalFetchedModels": 70,
     "repository": "GITEVONE/AI_model_list"
   },
   "recommendedModels": {
@@ -54,7 +54,7 @@
         "isRecommended": true,
         "recommendationSource": "auto"
       },
-      "modelCount": 21
+      "modelCount": 22
     },
     "image": {
       "id": "image",
